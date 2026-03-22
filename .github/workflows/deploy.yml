@@ -3,17 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-
-  # Дозволяє ручний запуск з вкладки Actions
   workflow_dispatch:
 
-# Дозволи для деплою на GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Дозволяє лише один деплой одночасно
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -29,12 +25,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './app'
+          path: "./app"
 
       - name: Deploy to GitHub Pages
         id: deployment
